@@ -1,0 +1,41 @@
+project:
+  name: DermaGuard AI
+  seed: 42
+  label_map:
+    akiec: AKIEC
+    bcc: BCC
+    bkl: BKL
+    df: DF
+    mel: MEL
+    nv: NV
+    vasc: VASC
+  class_order: [MEL, NV, BCC, AKIEC, BKL, DF, VASC]
+
+paths:
+  archive: dataverse_files.zip
+  metadata_member: HAM10000_metadata
+  image_part_1_member: HAM10000_images_part_1.zip
+  image_part_2_member: HAM10000_images_part_2.zip
+  reports: reports
+  figures: reports/figures
+  data: data
+  raw_images: data/raw/images
+  raw_metadata: data/raw/HAM10000_metadata.csv
+  splits: data/splits
+  models: models
+  results: results
+
+inspection:
+  expected_images: 10015
+  expected_size: [600, 450]
+  progress_every: 1000
+  montage_per_class: 2
+
+split:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  outer_folds: 7
+  inner_folds: 5
+  test_split_index: 0
+  validation_split_index: 0

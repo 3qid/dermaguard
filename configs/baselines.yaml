@@ -1,0 +1,14 @@
+paths:
+  cache: data/cache
+
+bovw:
+  max_side: 256
+  sift_nfeatures: 150
+  vocabulary_size: 200
+  descriptor_sample_limit: 200000
+  kmeans_batch_size: 4096
+  kmeans_max_iter: 100
+  kmeans_n_init: 3
+  classifier: LinearSVC
+  c_values: [0.01, 0.1, 1.0, 10.0]
+  positive_class: MEL

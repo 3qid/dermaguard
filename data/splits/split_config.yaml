@@ -1,0 +1,22 @@
+seed: 42
+strategy: two-stage StratifiedGroupKFold on lesion_id
+outer_folds: 7
+inner_folds: 5
+test_split_index: 0
+validation_split_index: 0
+target_ratios:
+  train: 0.7
+  validation: 0.15
+  test: 0.15
+grouping_column: lesion_id
+stratification_column: label
+shuffle: true
+augmentation_applied: false
+input_hashes:
+  metadata_csv_sha256: de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3
+  image_manifest_sha256: b506d8b9211b147f418e3756336b188dda594f560e864e7360883762f781658b
+  archive_zip_sha256: 57ba7419299dbcd3e60cb08edeb5a83b7e150ad61a7df682eba3ff31c1167d30
+commands:
+- python -m scripts.stage2_extract
+- python -m scripts.stage2_splits
+- python -m pytest -q

@@ -1,0 +1,316 @@
+{
+  "checkpoint": "models/stage4/b0_s42_224_run01/best.pt",
+  "checkpoint_sha256": "b53a86ea5670fccefb0b6275fe06309b76904c69b5ea94a63009fd066dc0b791",
+  "validation_manifest": "data/splits/validation.csv",
+  "validation_manifest_sha256": "705fd72de4551491f46d7a79c7bbf111f7663b3141fac4786913bb394e590c45",
+  "validation_images": 1710,
+  "melanoma_support": 187,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "amp": true,
+  "batch_size": 32,
+  "num_workers": 0,
+  "inference_seconds": 67.88685350000014,
+  "views": [
+    "original",
+    "horizontal_flip",
+    "vertical_flip",
+    "rotate_plus_10",
+    "rotate_minus_10"
+  ],
+  "single_view_metrics": {
+    "accuracy": 0.7409356725146199,
+    "balanced_accuracy": 0.6931312055981574,
+    "macro_precision": 0.5550396459310537,
+    "macro_recall": 0.6931312055981574,
+    "macro_f1": 0.6089450561646869,
+    "weighted_precision": 0.7912701697755896,
+    "weighted_recall": 0.7409356725146199,
+    "weighted_f1": 0.7577504661518307,
+    "melanoma_recall": 0.5454545454545454,
+    "confusion_matrix": [
+      [
+        102,
+        32,
+        7,
+        19,
+        22,
+        5,
+        0
+      ],
+      [
+        125,
+        908,
+        27,
+        8,
+        59,
+        6,
+        15
+      ],
+      [
+        3,
+        0,
+        62,
+        13,
+        8,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        8,
+        44,
+        6,
+        0,
+        0
+      ],
+      [
+        16,
+        23,
+        12,
+        12,
+        119,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        3,
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        19
+      ]
+    ]
+  },
+  "tta_metrics": {
+    "accuracy": 0.7590643274853801,
+    "balanced_accuracy": 0.703958815716782,
+    "macro_precision": 0.5668509098952476,
+    "macro_recall": 0.7039588157167821,
+    "macro_f1": 0.6184055932210636,
+    "weighted_precision": 0.7948485071198492,
+    "weighted_recall": 0.7590643274853801,
+    "weighted_f1": 0.7710533890148482,
+    "melanoma_recall": 0.48663101604278075,
+    "confusion_matrix": [
+      [
+        91,
+        40,
+        7,
+        22,
+        23,
+        3,
+        1
+      ],
+      [
+        80,
+        951,
+        24,
+        14,
+        59,
+        9,
+        11
+      ],
+      [
+        2,
+        0,
+        62,
+        13,
+        9,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        7,
+        46,
+        5,
+        0,
+        0
+      ],
+      [
+        11,
+        24,
+        14,
+        19,
+        114,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "tta_macro_f1_gain": 0.009460537056376728,
+  "tta_melanoma_recall_gain": -0.05882352941176466,
+  "keep_tta": false,
+  "tta_melanoma_precision": 0.4918918918918919,
+  "threshold_tradeoff": [
+    {
+      "threshold": 0.05,
+      "accuracy": 0.5818713450292398,
+      "macro_f1": 0.5858618195553624,
+      "melanoma_precision": 0.22609819121447028,
+      "melanoma_recall": 0.9358288770053476
+    },
+    {
+      "threshold": 0.1,
+      "accuracy": 0.6403508771929824,
+      "macro_f1": 0.6044968840333433,
+      "melanoma_precision": 0.264026402640264,
+      "melanoma_recall": 0.8556149732620321
+    },
+    {
+      "threshold": 0.15,
+      "accuracy": 0.6807017543859649,
+      "macro_f1": 0.6185938499110559,
+      "melanoma_precision": 0.30284552845528456,
+      "melanoma_recall": 0.7967914438502673
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.7035087719298245,
+      "macro_f1": 0.6207664496462891,
+      "melanoma_precision": 0.3317307692307692,
+      "melanoma_recall": 0.7379679144385026
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.7228070175438597,
+      "macro_f1": 0.6215018845490052,
+      "melanoma_precision": 0.367816091954023,
+      "melanoma_recall": 0.6844919786096256
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.7374269005847953,
+      "macro_f1": 0.6147383222193581,
+      "melanoma_precision": 0.41544117647058826,
+      "melanoma_recall": 0.6042780748663101
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.7543859649122807,
+      "macro_f1": 0.6113327046002104,
+      "melanoma_precision": 0.5081967213114754,
+      "melanoma_recall": 0.49732620320855614
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7619883040935672,
+      "macro_f1": 0.605222947467466,
+      "melanoma_precision": 0.6,
+      "melanoma_recall": 0.3689839572192513
+    }
+  ],
+  "chosen_threshold": null,
+  "selected_model": "single-view EfficientNet-B0",
+  "selected_metrics": {
+    "accuracy": 0.7409356725146199,
+    "balanced_accuracy": 0.6931312055981574,
+    "macro_precision": 0.5550396459310537,
+    "macro_recall": 0.6931312055981574,
+    "macro_f1": 0.6089450561646869,
+    "weighted_precision": 0.7912701697755896,
+    "weighted_recall": 0.7409356725146199,
+    "weighted_f1": 0.7577504661518307,
+    "melanoma_recall": 0.5454545454545454,
+    "confusion_matrix": [
+      [
+        102,
+        32,
+        7,
+        19,
+        22,
+        5,
+        0
+      ],
+      [
+        125,
+        908,
+        27,
+        8,
+        59,
+        6,
+        15
+      ],
+      [
+        3,
+        0,
+        62,
+        13,
+        8,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        8,
+        44,
+        6,
+        0,
+        0
+      ],
+      [
+        16,
+        23,
+        12,
+        12,
+        119,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        3,
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        19
+      ]
+    ]
+  },
+  "stage4_sanity_max_difference": 0.0,
+  "test_manifest_loaded": false,
+  "pytest_result": "25 passed, 1 warning in 106.07s (0:01:46)"
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/
+*.log
+data/raw/
+data/cache/
+dataverse_files.zip
+.venv/

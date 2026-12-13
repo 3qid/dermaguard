@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "amp": true,
+  "batch_size": 32,
+  "num_workers": 0,
+  "project_config": {
+    "name": "DermaGuard AI",
+    "seed": 42,
+    "label_map": {
+      "akiec": "AKIEC",
+      "bcc": "BCC",
+      "bkl": "BKL",
+      "df": "DF",
+      "mel": "MEL",
+      "nv": "NV",
+      "vasc": "VASC"
+    },
+    "class_order": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AKIEC",
+      "BKL",
+      "DF",
+      "VASC"
+    ]
+  },
+  "stage4": {
+    "paths": {
+      "checkpoints": "models/stage4"
+    },
+    "model": {
+      "architecture": "efficientnet_b0",
+      "pretrained": "imagenet",
+      "num_classes": 7,
+      "image_size": 224
+    },
+    "training": {
+      "gpu_batch_size": 32,
+      "cpu_batch_size": 16,
+      "num_workers": 0,
+      "phase1_epochs": 4,
+      "phase2_epochs": 6,
+      "phase1_lr": 0.001,
+      "phase2_lr": 0.0001,
+      "weight_decay": 0.0001,
+      "unfreeze_last_blocks": 3,
+      "early_stopping_patience": 3,
+      "min_delta": 0.001,
+      "amp": true,
+      "gradient_clip": 1.0,
+      "class_weighting": "balanced_inverse_frequency",
+      "optimizer": "AdamW",
+      "scheduler": "CosineAnnealingLR",
+      "selection_metric": "validation_macro_f1"
+    },
+    "augmentation": {
+      "horizontal_flip": 0.5,
+      "vertical_flip": 0.5,
+      "rotation_degrees": 10,
+      "rotation_fill": [
+        127,
+        127,
+        127
+      ],
+      "brightness": 0.1,
+      "contrast": 0.1,
+      "saturation": 0.1,
+      "hue": 0.02
+    },
+    "preprocessing": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "train_manifest": "data/splits/train.csv",
+  "validation_manifest": "data/splits/validation.csv",
+  "train_manifest_sha256": "38caa1ad01d1d26b0c5c3d682889892d6af7c79b84f30dc7b00ed8531f749e94",
+  "validation_manifest_sha256": "705fd72de4551491f46d7a79c7bbf111f7663b3141fac4786913bb394e590c45",
+  "weights_url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+  "weights_cached_before": false,
+  "weights_cached_after": true,
+  "test_manifest_loaded": false
+}
