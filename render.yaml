@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dermaguard
+    runtime: python
+    plan: free
+    repo: https://github.com/3qid/dermaguard
+    branch: main
+    healthCheckPath: /_stcore/health
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: STREAMLIT_SERVER_HEADLESS
+        value: "true"
+      - key: STREAMLIT_SERVER_ENABLE_CORS
+        value: "false"
